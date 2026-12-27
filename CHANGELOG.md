@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check recognized turns and transcript access in the downstream playback consumer against the current core and Dream JSON development commits.
+
 - Check the installed Dream Standards rules against a prohibited companion dependency and an unshared error in every package build.
 
 - Verify playback and interruption from a separate audio-free consumer and expand the tested guide.
