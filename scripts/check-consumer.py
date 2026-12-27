@@ -18,12 +18,15 @@ graph = packages(consumer)
 target = graph.pop(name)
 if target["source"] != "local" or (consumer / target["path"]).resolve() != root:
     raise SystemExit("The consumer must build the current checkout")
+direct = tomllib.loads((root / "gleam.toml").read_text())["dependencies"]
+if set(target["requirements"]) != set(direct):
+    raise SystemExit("Consumer lock differs from the local package requirements")
 locked = packages(root)
 for key, source in graph.items():
     if source != locked.get(key):
         raise SystemExit(f"Consumer resolution differs for {key}")
 # The voice boundary compiles without a server, media library or audio device.
-core = {"dream_agent", "dream_access", "dream_errors", "dream_uuid",
+core = {"dream_agent", "dream_access", "dream_json", "dream_errors", "dream_uuid",
         "gleam_erlang", "gleam_json", "gleam_otp", "gleam_stdlib", "gleam_time"}
 if set(graph) != core:
     raise SystemExit(f"Review the core dependency changes: {sorted(set(graph) ^ core)}")
