@@ -40,3 +40,31 @@ For `load_transcript`, use the authenticated listener. The store must check
 current access to the complete source chain and the original audience in
 the query that selects the text. Return absent content after removal.
 The package rejects other organizations before calling the adapter.
+
+## Drive playback
+
+Give each delivery attempt a fresh utterance ID. Route each checked event
+through `start_playback` with the current listener and an authorization
+function that checks the complete audience and source chain. A display
+label never reaches the transport. A queued item has no heard position.
+For asynchronous synthesis, enforce access again before audio delivery.
+
+The adapter handles `Speak` and `Stop`. A successful stop must silence
+the device and invalidate every queued part for that ID before returning.
+Keep other utterances intact. The recorder simulates those commands without
+a device. It records accepted speech until stopped. Its log is not evidence
+that anyone heard the text. Protect and discard test data appropriately.
+
+Serialize `apply_signal` calls per utterance. Emit `Started` when playback
+begins, then supply observations using a monotone position and a comparison
+function in the device's units. A completion belongs to its own playing
+utterance. A stale signal changes nothing. Keep the returned checkpoint
+and the committed feed cursor separately. Persist the checkpoint under
+the authorized session. A transport failure can leave an uncertain effect,
+so reconcile it with the device before submitting another command.
+
+After reconnect, compare the saved checkpoint with actual device evidence.
+Reconnecting does not play audio, acknowledge speech or advance the cursor.
+Check current access again before resuming delivery. Send recognized turns
+through the authenticated session store. Interrupting speech leaves the run
+and its committed effects intact. Request run cancellation separately.

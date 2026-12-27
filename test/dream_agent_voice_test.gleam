@@ -12,6 +12,7 @@ import dream_agent/execution.{
 import dream_agent/history.{create_denial}
 import dream_agent/identity.{RunId, SessionId}
 import dream_agent_voice.{Links, MediaId, TranscriptId, Turn, TurnStore}
+import dream_agent_voice/playback_test.{tests}
 import dream_test/coverage.{json_path, minimum_percent, show_missing}
 import dream_test/matchers.{be_equal, or_fail_with, should}
 import dream_test/reporters/bdd
@@ -25,6 +26,7 @@ import snippets/speech.{speech}
 
 pub fn main() {
   runner.new([
+    tests(),
     describe("Recognized turns", [
       it("keep an interleaved text input and its voice namesake distinct", fn() {
         // Arrange
