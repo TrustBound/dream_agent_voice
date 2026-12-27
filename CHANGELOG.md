@@ -4,6 +4,10 @@
 
 ### Added
 
+- Check the installed Dream Standards rules against a prohibited companion dependency and an unshared error in every package build.
+
+- Verify playback and interruption from a separate audio-free consumer and expand the tested guide.
+
 - Drive checked speech through a harness transport with a deterministic recorder, playback checkpoints, interruption and reconnect signals.
 
 - Connect recognized turns to active sessions and check transcript access through the harness store.

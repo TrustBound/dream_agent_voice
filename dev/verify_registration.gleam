@@ -11,7 +11,8 @@ const package = "dream_agent_voice"
 
 pub fn main() -> Nil {
   let manifest = "name = \"" <> package <> "\"\n"
-  let dependency = manifest <> "[dependencies]\n" <> package <> " = \"1.0.0\"\n"
+  let dependency =
+    manifest <> "[dependencies]\n" <> "dream_agent_http" <> " = \"1.0.0\"\n"
   let invalid_edge = create_sample(path: "gleam.toml", source: dependency)
   let invalid_error =
     create_sample(
